@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AxiosHeaders, isAxiosError } from "axios";
 import LogoIcon from "@/assets/logo.png";
 import { DownloadButton } from "@/components/download-button";
 import { Spinner } from "@/components/ui/spinner";
@@ -53,7 +54,30 @@ export default function Home() {
     setReleasesLoading(true);
     fetchReleases()
       .then(setReleases)
-      .catch(() => setErrorMessage("下载站服务维护中，暂时不可用"))
+      .catch((error: unknown) => {
+        const response = isAxiosError(error) ? error.response : undefined;
+        if (response?.status === 403) {
+          setErrorMessage("您的IP地址已被封禁，请联系OPanel项目组解封");
+          return;
+        }
+        if (response?.status === 429) {
+          const retryAfterHeader = response.headers instanceof AxiosHeaders
+            ? response.headers.get("Retry-After")
+            : response.headers["retry-after"];
+          const retryAfter = String(retryAfterHeader ?? "").trim();
+          const retryAfterSeconds = /^\d+$/.test(retryAfter)
+            ? Number(retryAfter)
+            : (Date.parse(retryAfter) - Date.now()) / 1000;
+          const retryAfterMinutes = Math.max(1, Math.ceil(retryAfterSeconds / 60));
+          setErrorMessage(
+            Number.isFinite(retryAfterMinutes)
+              ? `您已触发下载限流，请在${retryAfterMinutes}分钟后重试`
+              : "您已触发下载限流，请稍后重试"
+          );
+          return;
+        }
+        setErrorMessage("下载站服务维护中，暂时不可用");
+      })
       .finally(() => setReleasesLoading(false));
   }, []);
 
