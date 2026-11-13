@@ -1,4 +1,5 @@
-export const SERVICE_BASE_URL = process.env["NEXT_PUBLIC_SERVICE_BASE_URL"] ?? "";
+export const SERVICE_BASE_URL = process.env.NEXT_PUBLIC_SERVICE_BASE_URL ?? "";
+export const IS_MAINTENANCE = process.env.NEXT_PUBLIC_MAINTENANCE === "true";
 
 export const PAPER_MIGRATION_VERSION = "2.2.0-pre1";
 export const SUPPORTED_PUMPKIN_VERSION = "0.2.0+26.3-26.51";

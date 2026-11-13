@@ -24,15 +24,17 @@ import { cn, formatPumpkinTarget, getMinVersionForMcVersion, Platform } from "@/
 import { compareVersions } from "@/lib/version";
 import Link from "next/link";
 import { googleSansCode } from "@/lib/fonts";
-import { PLATFORM_OPTIONS, SUPPORTED_PUMPKIN_VERSION } from "@/lib/global";
+import { IS_MAINTENANCE, PLATFORM_OPTIONS, SUPPORTED_PUMPKIN_VERSION } from "@/lib/global";
 
 export default function Home() {
   const [platform, setPlatform] = useState<Platform | null>(null);
   const [mcVersion, setMcVersion] = useState<string | null>(null);
   const [target, setTarget] = useState<string | null>(null);
   const [releases, setReleases] = useState<ReleasesResponse | null>(null);
-  const [releasesLoading, setReleasesLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [releasesLoading, setReleasesLoading] = useState(!IS_MAINTENANCE);
+  const [errorMessage, setErrorMessage] = useState<string | null>(
+    IS_MAINTENANCE ? "下载站服务维护中，暂时不可用" : null
+  );
 
   const selectedPlatformData = platform && platform !== "pumpkin" ? supportedVersionList[platform] : null;
   const minVersion = platform && platform !== "pumpkin" && mcVersion ? getMinVersionForMcVersion(platform, mcVersion) : null;
@@ -57,6 +59,8 @@ export default function Home() {
   };
 
   useEffect(() => {
+    if (IS_MAINTENANCE) return;
+
     setReleasesLoading(true);
     fetchReleases()
       .then(setReleases)
@@ -82,7 +86,11 @@ export default function Home() {
           );
           return;
         }
-        setErrorMessage("下载站服务维护中，暂时不可用");
+        setErrorMessage(
+          response
+            ? "下载服务暂时异常，请稍后重试"
+            : "无法连接下载服务，请稍后重试或检查网络连接"
+        );
       })
       .finally(() => setReleasesLoading(false));
   }, []);
@@ -102,7 +110,7 @@ export default function Home() {
         )}
 
         <div className="w-72 mt-4 flex flex-col gap-2 *:w-full">
-          <Select value={platform ?? undefined} onValueChange={handlePlatformChange}>
+          <Select value={platform ?? undefined} onValueChange={handlePlatformChange} disabled={!!errorMessage}>
             <SelectTrigger>
               <SelectValue placeholder="请选择服务端平台..."/>
             </SelectTrigger>
@@ -164,7 +172,7 @@ export default function Home() {
           )}
         </div>
 
-        {platform && versionOrTarget && (
+        {!errorMessage && platform && versionOrTarget && (
           <div className="w-full mt-4 flex flex-col gap-4 [&_code]:font-(family-name:--font-google-sans-code)! [&_code]:text-xs">
             {releasesLoading ? (
               <div className="flex justify-center py-2">
