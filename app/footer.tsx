@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { googleSansCode } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import { COPYRIGHT_YEAR } from "@/lib/global";
 
 export function Footer() {

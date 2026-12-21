@@ -27,14 +27,14 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="zh-cn" suppressHydrationWarning>
       <head>
         <Script id="baidu-analytics">{baiduAnalyticsScript}</Script>
       </head>
-      <body className={cn("flex flex-col justify-center items-center w-screen h-screen antialiased", notoSansSC.className, googleSansCode.variable)}>
+      <body className={cn("w-screen h-screen flex flex-col justify-center items-center antialiased", notoSansSC.className, googleSansCode.variable)}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

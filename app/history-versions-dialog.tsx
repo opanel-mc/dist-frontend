@@ -1,14 +1,14 @@
+import type { ColumnDef } from "@tanstack/react-table";
 import { useContext, type PropsWithChildren } from "react";
+import { Download } from "lucide-react";
+import Link from "next/link";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ReleasesContext } from "@/contexts/releases";
 import { DataTable } from "@/components/data-table";
-import { ColumnDef } from "@tanstack/react-table";
-import { getAssetList, getDownloadUrl, ReleaseAsset } from "@/lib/api";
+import { getAssetList, getDownloadUrl, type ReleaseAsset } from "@/lib/api";
 import { cn, formatDataSize, formatPumpkinTarget, getMinVersionForMcVersion, isPreviewVersion } from "@/lib/utils";
 import { googleSansCode } from "@/lib/fonts";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
 const columns: ColumnDef<ReleaseAsset>[] = [
@@ -69,7 +69,7 @@ export function HistoryVersionsDialog({ children }: PropsWithChildren) {
             {`${platform} ${platform === "pumpkin" ? formatPumpkinTarget(versionOrTarget) : mcVersion}`}
           </DialogDescription>
         </DialogHeader>
-        <div className="max-h-96 overflow-y-auto pr-2">
+        <div className="max-h-96 pr-2 overflow-y-auto">
           <DataTable
             columns={columns}
             data={getAssetList(releases, platform, versionOrTarget)}/>

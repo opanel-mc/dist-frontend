@@ -12,7 +12,7 @@ OPanel Resource Library - a download page for OPanel Minecraft plugin/mod. Built
 npm run dev      # Start dev server with Turbopack
 npm run build    # Production build with Turbopack
 npm run start    # Start production server
-npm run lint     # Run ESLint
+npm run lint     # Run Oxlint
 ```
 
 ## Tech Stack

@@ -11,7 +11,7 @@ export async function copyToClipboard(str: string) {
   try {
     await navigator.clipboard.writeText(str);
   } catch (err) {
-    console.error('Could not copy text: ', err);
+    console.error("Could not copy text: ", err);
   }
 }
 

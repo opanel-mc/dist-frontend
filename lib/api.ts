@@ -4,13 +4,13 @@ import { compareVersions, isVersionAtLeast } from "./version";
 import { PAPER_MIGRATION_VERSION, SERVICE_BASE_URL } from "./global";
 
 export interface ReleaseAsset {
-  name: string; // 完整文件名（包含扩展名）
-  server: string; // 服务端平台
-  gameVersion: string | null; // Pumpkin 为 null
-  opanelVersion: string;
-  target: string | null; // Java 平台为 null
-  format: "jar" | "dll" | "so" | "dylib";
-  size: number;
+  name: string // 完整文件名（包含扩展名）
+  server: string // 服务端平台
+  gameVersion: string | null // Pumpkin 为 null
+  opanelVersion: string
+  target: string | null // Java 平台为 null
+  format: "jar" | "dll" | "so" | "dylib"
+  size: number
 }
 
 export type ReleasesResponse = Record<string, ReleaseAsset[]>;
@@ -58,12 +58,12 @@ export function findAsset(
   versionOrTarget: string
 ): ReleaseAsset | null {
   const release = releases[opanelVersion];
-  if (!release) return null;
+  if(!release) return null;
   const server = getAssetServer(platform, opanelVersion);
-  return release.find(a => a.server === server && (
+  return release.find((a) => a.server === server && (
     platform === "pumpkin"
-      ? a.target === versionOrTarget
-      : a.gameVersion === versionOrTarget
+    ? a.target === versionOrTarget
+    : a.gameVersion === versionOrTarget
   )) ?? null;
 }
 
