@@ -5,6 +5,11 @@ export default nocpiun({
   node: true,
   tailwind: true,
   tailwindEntrypoint: "app/globals.css",
+  settings: {
+    react: {
+      version: "19.1.0"
+    }
+  },
   ignorePatterns: [
     ".next/**",
     "out/**",
